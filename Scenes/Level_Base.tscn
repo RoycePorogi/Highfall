@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://kty8glu31fcm"]
+
+[ext_resource type="PackedScene" uid="uid://36phc65v6ucl" path="res://Scenes/Player.tscn" id="1_3n3kh"]
+[ext_resource type="Texture2D" uid="uid://3s8mtscpsa5q" path="res://Tilesets/Highfall Forest Cliffs.png" id="2_d04ul"]
+[ext_resource type="Texture2D" uid="uid://ubkmofpfaij4" path="res://Tilesets/Highfall Sky Ruins.png" id="3_cfj46"]
+[ext_resource type="PackedScene" uid="uid://cqpvva3wwxqv8" path="res://Scenes/orb.tscn" id="4_1qkj0"]
+[ext_resource type="PackedScene" uid="uid://dufkau1sxause" path="res://Scenes/slime.tscn" id="5_d04ul"]
+[ext_resource type="PackedScene" uid="uid://db1xebqoj2qaj" path="res://Cutscenes/bat.tscn" id="6_cfj46"]
+[ext_resource type="PackedScene" uid="uid://db343h7l352ft" path="res://Scenes/hud.tscn" id="7_1qkj0"]
+[ext_resource type="PackedScene" uid="uid://c5or0px0nlstx" path="res://Scenes/npc.tscn" id="8_85hte"]
+[ext_resource type="PackedScene" uid="uid://c401huatokce7" path="res://Scenes/goal.tscn" id="9_l5eek"]
+[ext_resource type="Script" uid="uid://08ht4dvy73ly" path="res://Scripts/camera_2d.gd" id="10_mucdt"]
+[ext_resource type="PackedScene" uid="uid://c3j1jpafdmkrs" path="res://Scenes/level_transfer.tscn" id="11_tla3c"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_21xkr"]
+texture = ExtResource("2_d04ul")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:4/0 = 0
+1:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_6bp64"]
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 3
+sources/0 = SubResource("TileSetAtlasSource_21xkr")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_344ge"]
+texture = ExtResource("3_cfj46")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:3/0 = 0
+3:3/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_ynf5e"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_344ge")
+
+[node name="Level_Base" type="Node2D" unique_id=419801024]
+
+[node name="Player" parent="." unique_id=1489802690 instance=ExtResource("1_3n3kh")]
+position = Vector2(7, 13)
+
+[node name="Forest_Cliffs" type="TileMapLayer" parent="." unique_id=1655058870]
+tile_set = SubResource("TileSet_6bp64")
+
+[node name="Sky_Ruins" type="TileMapLayer" parent="." unique_id=1619025916]
+tile_set = SubResource("TileSet_ynf5e")
+
+[node name="Orb" parent="." unique_id=1989585707 instance=ExtResource("4_1qkj0")]
+
+[node name="Slime" parent="." unique_id=869685470 instance=ExtResource("5_d04ul")]
+
+[node name="Bat" parent="." unique_id=590299204 instance=ExtResource("6_cfj46")]
+
+[node name="HUD" parent="." unique_id=1700284854 instance=ExtResource("7_1qkj0")]
+
+[node name="NPC" parent="." unique_id=527725983 instance=ExtResource("8_85hte")]
+
+[node name="Goal" parent="." unique_id=971643519 instance=ExtResource("9_l5eek")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=288844480]
+position_smoothing_enabled = true
+drag_vertical_enabled = true
+drag_top_margin = 0.4
+script = ExtResource("10_mucdt")
+
+[node name="LevelTransfer" parent="." unique_id=1110257535 instance=ExtResource("11_tla3c")]

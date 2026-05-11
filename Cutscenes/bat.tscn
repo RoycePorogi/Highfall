@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://db1xebqoj2qaj"]
+
+[ext_resource type="Script" uid="uid://dre485rbirfva" path="res://Scripts/bat.gd" id="1_kqail"]
+[ext_resource type="Texture2D" uid="uid://bfhcgu03ksvtf" path="res://SpriteSheets/Bat attack.png" id="2_tmm7n"]
+[ext_resource type="Texture2D" uid="uid://h2cmp6exsim2" path="res://SpriteSheets/Bat flapping.png" id="3_jp5g0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4pbb"]
+atlas = ExtResource("2_tmm7n")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jw2da"]
+atlas = ExtResource("2_tmm7n")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gcgxa"]
+atlas = ExtResource("3_jp5g0")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ymnej"]
+atlas = ExtResource("3_jp5g0")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kckl2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4pbb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jw2da")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gcgxa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ymnej")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_r6rum"]
+radius = 17.0
+height = 34.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tm0ds"]
+radius = 217.25
+height = 434.5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j5gwx"]
+radius = 21.6
+
+[node name="Bat" type="CharacterBody2D" unique_id=590299204]
+collision_layer = 4
+collision_mask = 9
+script = ExtResource("1_kqail")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1018494577]
+sprite_frames = SubResource("SpriteFrames_kckl2")
+animation = &"fly"
+autoplay = "fly"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=763587580]
+position = Vector2(1, 3)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_r6rum")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=19092325]
+collision_layer = 4
+collision_mask = 9
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1608352281]
+position = Vector2(1, 3)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_tm0ds")
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=600088062]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=2105815842]
+position = Vector2(-11, 7)
+shape = SubResource("CircleShape2D_j5gwx")
+
+[node name="Timer" type="Timer" parent="." unique_id=788914027]
+one_shot = true
+
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]
+[connection signal="area_entered" from="AttackArea" to="." method="_on_attack_area_area_entered"]
+[connection signal="body_entered" from="AttackArea" to="." method="_on_attack_area_body_entered"]
+[connection signal="body_exited" from="AttackArea" to="." method="_on_attack_area_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

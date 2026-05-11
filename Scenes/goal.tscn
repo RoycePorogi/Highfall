@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://c401huatokce7"]
+
+[ext_resource type="Script" uid="uid://c404op8s8xbso" path="res://Scripts/goal.gd" id="1_s0pnd"]
+[ext_resource type="Texture2D" uid="uid://csa4gv7wv320t" path="res://SpriteSheets/Dragon.png" id="2_2lgk0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_in2gb"]
+atlas = ExtResource("2_2lgk0")
+region = Rect2(0, 0, 138, 138)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_egnc4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_in2gb")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qmc6d"]
+size = Vector2(98, 67)
+
+[node name="Goal" type="Area2D" unique_id=971643519]
+script = ExtResource("1_s0pnd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1766032157]
+sprite_frames = SubResource("SpriteFrames_egnc4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2052148741]
+position = Vector2(7, 2.5)
+shape = SubResource("RectangleShape2D_qmc6d")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

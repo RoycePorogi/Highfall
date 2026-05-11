@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://c5or0px0nlstx"]
+
+[ext_resource type="Script" uid="uid://dty30cetjqfds" path="res://Scripts/npc.gd" id="1_acqhf"]
+[ext_resource type="Texture2D" uid="uid://qc1jy6nxhq6l" path="res://SpriteSheets/Wizard_NPC.png" id="2_xxsvc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g6unj"]
+atlas = ExtResource("2_xxsvc")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h1ryf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g6unj")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ig1v"]
+size = Vector2(17, 42)
+
+[node name="NPC" type="Area2D" unique_id=527725983]
+script = ExtResource("1_acqhf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1213442600]
+sprite_frames = SubResource("SpriteFrames_h1ryf")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=800019957]
+position = Vector2(0.5, -1)
+shape = SubResource("RectangleShape2D_1ig1v")
+
+[node name="Label" type="Label" parent="." unique_id=1227449557]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

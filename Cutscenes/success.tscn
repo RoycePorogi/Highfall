@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cp6218hpcsahj"]
+
+[ext_resource type="Script" uid="uid://bsh2cjkgfqcda" path="res://Scripts/success.gd" id="1_f4jpt"]
+
+[node name="Success" type="Control" unique_id=840542870]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_f4jpt")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=122381948]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=839415873]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0

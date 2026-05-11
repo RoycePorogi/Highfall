@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cjp8qc7hgruho"]
+
+[ext_resource type="Script" uid="uid://ru8dkfqgwcqk" path="res://Scripts/failure.gd" id="1_yvpcl"]
+
+[node name="Failure" type="Control" unique_id=1652681455]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_yvpcl")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=767492177]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1190481543]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0

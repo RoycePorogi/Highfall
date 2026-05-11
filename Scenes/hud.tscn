@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://db343h7l352ft"]
+
+[ext_resource type="Script" uid="uid://bqwrg766ysxwr" path="res://Scripts/hud.gd" id="1_37p78"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_37p78"]
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_64ctp"]
+font_size = 20
+
+[node name="HUD" type="CanvasLayer" unique_id=1700284854]
+script = ExtResource("1_37p78")
+
+[node name="Lives" type="Label" parent="." unique_id=206555630]
+offset_right = 40.0
+offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_37p78")
+
+[node name="Orbs" type="Label" parent="." unique_id=1813820117]
+offset_left = 1569.0
+offset_top = -2.0
+offset_right = 1636.0
+offset_bottom = 31.0
+label_settings = SubResource("LabelSettings_64ctp")

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c3j1jpafdmkrs"]
+
+[ext_resource type="Script" uid="uid://bd85swtpy7lux" path="res://Scenes/level_transfer.gd" id="1_81ckt"]
+[ext_resource type="Texture2D" uid="uid://dhjobyfovtr83" path="res://SpriteSheets/simple entrance.png" id="2_xkdqu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5y6hl"]
+size = Vector2(23, 27)
+
+[node name="LevelTransfer" type="Area2D" unique_id=1110257535]
+script = ExtResource("1_81ckt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=198848]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_5y6hl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=649407953]
+texture = ExtResource("2_xkdqu")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

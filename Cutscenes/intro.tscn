@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dhxn1t2w74xbo"]
+
+[ext_resource type="Script" uid="uid://pacc58urbwkf" path="res://Scripts/intro.gd" id="1_f7yty"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_f7yty"]
+line_spacing = 5.0
+font_size = 21
+
+[node name="Intro" type="Control" unique_id=874459160]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_f7yty")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1735649368]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = -5.0
+offset_right = 1895.0
+offset_bottom = 1048.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1170568298]
+layout_mode = 0
+offset_left = -128.0
+offset_top = -210.0
+offset_right = 1790.0
+offset_bottom = 870.0
+label_settings = SubResource("LabelSettings_f7yty")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=524732647]
+wait_time = 6.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
