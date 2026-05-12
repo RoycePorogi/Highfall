@@ -3,6 +3,8 @@ extends CharacterBody2D
 @export var speed := 120
 @export var gravity := 1000
 @export var jump_force := -250
+@onready var edge_check_left = $LeftEdgeCheck
+@onready var edge_check_right = $RightEdgeCheck
 
 var player = null
 var chasing = false
@@ -10,6 +12,7 @@ var can_attack = true
 
 @onready var anim = $AnimatedSprite2D
 @onready var timer = $Timer
+@onready var slime_audio = $SlimeAudio
 
 func _physics_process(delta):
 	print(is_on_floor())
@@ -17,6 +20,12 @@ func _physics_process(delta):
 
 	if player:
 		var dir = sign(player.global_position.x - global_position.x)
+
+# prevent walking off edges
+		if dir < 0 and not edge_check_left.is_colliding():
+			dir = 1
+		elif dir > 0 and not edge_check_right.is_colliding():
+			dir = -1
 
 		velocity.x = dir * speed
 
@@ -26,14 +35,15 @@ func _physics_process(delta):
 		if is_on_floor():
 			velocity.y = jump_force
 
+			# play slime movement sound
+			if not slime_audio.playing:
+				slime_audio.play()
+
 		# animations
 		if abs(velocity.x) > 10 and can_attack:
 			if anim.animation != "move":
 				anim.play("move")
 
-		# attack if close
-		if global_position.distance_to(player.global_position) < 95:
-			attack()
 
 	else:
 		velocity.x = 0
@@ -51,6 +61,10 @@ func attack():
 
 		# stop movement during attack
 		velocity.x = 0
+
+		# ✅ FIX: ALWAYS face player when attack animation starts
+		if player:
+			anim.flip_h = player.global_position.x < global_position.x
 
 		# play attack animation
 		anim.play("attack")

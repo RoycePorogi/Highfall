@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://ru8dkfqgwcqk" path="res://Scripts/failure.gd" id="1_yvpcl"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_yvpcl"]
+font_size = 32
+
 [node name="Failure" type="Control" unique_id=1652681455]
 layout_mode = 3
 anchors_preset = 0
@@ -11,11 +14,16 @@ script = ExtResource("1_yvpcl")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=767492177]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 1981.0
+offset_bottom = 1129.0
 color = Color(0, 0, 0, 1)
 
 [node name="Label" type="Label" parent="." unique_id=1190481543]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 0.287
+offset_left = 472.0
+offset_top = 245.0
+offset_right = 638.0
+offset_bottom = 325.52
+label_settings = SubResource("LabelSettings_yvpcl")

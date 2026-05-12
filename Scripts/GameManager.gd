@@ -1,7 +1,7 @@
 extends Node
 
 var orbs_collected := 0
-var total_orbs := 5
+var total_orbs := 3
 
 var lives := 3
 

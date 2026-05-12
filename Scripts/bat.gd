@@ -1,22 +1,38 @@
 extends CharacterBody2D
 
 @export var speed := 180
+@export var wander_speed := 80
+@export var wander_distance := 120
+@export var wander_change_time := 2.0
 
 var player = null
 var can_attack = true
 var player_in_attack_area = false
 
+var start_position = Vector2.ZERO
+var wander_direction = Vector2.ZERO
+var wander_timer = 0.0
+
 @onready var anim = $AnimatedSprite2D
 @onready var timer = $Timer
 
 
+func _ready():
+	start_position = global_position
+	choose_new_direction()
+
+
 func _physics_process(delta):
 
-	# IMPORTANT:
-	# Flying enemy = NO gravity EVER
+	# Reset velocity every frame
 	velocity = Vector2.ZERO
 
+
+	# CHASE PLAYER
 	if player:
+
+		# ALWAYS face player
+		anim.flip_h = player.global_position.x < global_position.x
 
 		# Direction to player
 		var dir = (player.global_position - global_position).normalized()
@@ -24,10 +40,7 @@ func _physics_process(delta):
 		# Flying movement
 		velocity = dir * speed
 
-		# Face player
-		anim.flip_h = player.global_position.x < global_position.x
-
-		# Play fly animation
+		# Fly animation
 		if can_attack:
 			if anim.animation != "fly":
 				anim.play("fly")
@@ -36,8 +49,43 @@ func _physics_process(delta):
 		if player_in_attack_area:
 			attack()
 
-	# Proper collision movement
+
+	# RANDOM FLYING
+	else:
+
+		wander_timer -= delta
+
+		# Pick new random direction
+		if wander_timer <= 0:
+			choose_new_direction()
+
+		# Move around randomly
+		velocity = wander_direction * wander_speed
+
+		# Keep bat near start area
+		if global_position.distance_to(start_position) > wander_distance:
+			wander_direction = (start_position - global_position).normalized()
+
+		# Face movement direction
+		if velocity.x != 0:
+			anim.flip_h = velocity.x < 0
+
+		# Fly animation
+		if anim.animation != "fly":
+			anim.play("fly")
+
+	# Proper flying movement
 	move_and_slide()
+
+
+func choose_new_direction():
+
+	wander_timer = wander_change_time
+
+	wander_direction = Vector2(
+		randf_range(-1, 1),
+		randf_range(-1, 1)
+	).normalized()
 
 
 func attack():
@@ -49,7 +97,7 @@ func attack():
 		# Stop while attacking
 		velocity = Vector2.ZERO
 
-		# Face player
+		# ALWAYS face player during attack
 		anim.flip_h = player.global_position.x < global_position.x
 
 		anim.play("attack")

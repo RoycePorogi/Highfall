@@ -46,8 +46,8 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_r6rum"]
-radius = 17.0
-height = 34.0
+radius = 30.585
+height = 61.17
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tm0ds"]
 radius = 217.25
@@ -58,7 +58,6 @@ radius = 21.6
 
 [node name="Bat" type="CharacterBody2D" unique_id=590299204]
 collision_layer = 4
-collision_mask = 9
 script = ExtResource("1_kqail")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1018494577]
@@ -81,9 +80,10 @@ rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_tm0ds")
 
 [node name="AttackArea" type="Area2D" parent="." unique_id=600088062]
+collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=2105815842]
-position = Vector2(-11, 7)
+position = Vector2(0, 3)
 shape = SubResource("CircleShape2D_j5gwx")
 
 [node name="Timer" type="Timer" parent="." unique_id=788914027]

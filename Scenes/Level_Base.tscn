@@ -53,7 +53,7 @@ texture = ExtResource("2_d04ul")
 
 [sub_resource type="TileSet" id="TileSet_6bp64"]
 physics_layer_0/collision_layer = 1
-physics_layer_0/collision_mask = 3
+physics_layer_0/collision_mask = 11
 sources/0 = SubResource("TileSetAtlasSource_21xkr")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_344ge"]

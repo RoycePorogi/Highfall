@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cy8ofdplfd1ju" path="res://SpriteSheets/Highfall Slime attack.png" id="2_paq7w"]
 [ext_resource type="Texture2D" uid="uid://cl2qh8qh6frbj" path="res://SpriteSheets/Highfall Slime hopping.png" id="3_f4si1"]
 [ext_resource type="Texture2D" uid="uid://1vsngd3kl1qm" path="res://SpriteSheets/Highfall Slime idle.png" id="4_paq7w"]
+[ext_resource type="AudioStream" uid="uid://clx6o3fb2pdgo" path="res://Audio/freesound_community-slimejump-6913.mp3" id="5_f4si1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_paq7w"]
 atlas = ExtResource("2_paq7w")
@@ -127,7 +128,7 @@ script = ExtResource("1_aiwxb")
 sprite_frames = SubResource("SpriteFrames_8g148")
 animation = &"attack"
 autoplay = "idle"
-frame_progress = 0.052947734
+frame_progress = 0.108125456
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1497298217]
 position = Vector2(0, 6)
@@ -140,7 +141,6 @@ collision_layer = 4
 collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1631106450]
-position = Vector2(0, 2)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_qn4he")
 
@@ -149,11 +149,19 @@ collision_layer = 4
 collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=40878751]
-position = Vector2(1, 3)
 shape = SubResource("CapsuleShape2D_3y67i")
 
 [node name="Timer" type="Timer" parent="." unique_id=628277697]
 one_shot = true
+
+[node name="SlimeAudio" type="AudioStreamPlayer2D" parent="." unique_id=2016291025]
+stream = ExtResource("5_f4si1")
+
+[node name="LeftEdgeCheck" type="RayCast2D" parent="." unique_id=1366831856]
+position = Vector2(-23, 5)
+
+[node name="RightEdgeCheck" type="RayCast2D" parent="." unique_id=1211861159]
+position = Vector2(20, 4)
 
 [connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
 [connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]

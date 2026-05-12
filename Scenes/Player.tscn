@@ -120,7 +120,7 @@ animations = [{
 size = Vector2(11, 36)
 
 [node name="Player" type="CharacterBody2D" unique_id=1489802690 groups=["Player"]]
-collision_layer = 9
+collision_layer = 8
 script = ExtResource("1_dewec")
 move_speed = 150
 charge_speed = 550

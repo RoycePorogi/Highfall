@@ -22,6 +22,7 @@ animations = [{
 size = Vector2(98, 67)
 
 [node name="Goal" type="Area2D" unique_id=971643519]
+collision_mask = 9
 script = ExtResource("1_s0pnd")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1766032157]
